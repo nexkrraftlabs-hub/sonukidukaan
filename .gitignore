@@ -3,3 +3,4 @@ Quick_Commerce_Images/
 .wrangler/
 node_modules/
 .env*
+dist/

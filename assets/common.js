@@ -3,6 +3,9 @@ const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [..
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt()};`);
 const rs = n => '₹' + Number(n).toLocaleString('en-IN');
 const mem = { get(k, d) { try { return JSON.parse(localStorage.getItem('skd2.' + k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem('skd2.' + k, JSON.stringify(v)); return true; } catch { return false; } } };
+// Live par teeno sites alag subdomain par hain, isliye bhasha cookie mein bhi rakhi jaati hai
+const HOST = 'sonukidukaan.pages.dev';
+const langCookie = (v, age = 31536000) => { if (location.hostname === HOST || location.hostname.endsWith('.' + HOST)) document.cookie = `skd2lang=${v}; domain=${HOST}; path=/; max-age=${age}; samesite=lax; secure`; };
 const page = document.body.dataset.page, riding = page === 'delivery', selling = page === 'seller' || riding, app = $('#app');
 const SHOP = t('Sonu Ki Dukaan', 'सोनू की दुकान');
 let cart = mem.get('cart', {}), user = mem.get('user', false), afterLogin = null;
@@ -64,7 +67,7 @@ $('#login').addEventListener('shown.bs.modal', () => $('#ph')?.focus());
 
 document.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
-  if (d.lang && d.lang !== LANG) { if (mem.set('lang', d.lang)) location.reload(); else toast('Your browser blocked saving the language'); }
+  if (d.lang && d.lang !== LANG) { langCookie(d.lang); if (mem.set('lang', d.lang)) location.reload(); else toast('Your browser blocked saving the language'); }
   if (d.q) { const box = b.closest('[data-ctl],#cartBody'); change(d.id, +d.q); $$(`[data-id="${d.id}"]`, box).pop()?.focus(); }
   if ('login' in d) openLogin();
   if ('logout' in d) { setUser(false); modal('#login').hide(); toast(t('Logged out', 'लॉगआउट हो गया')); }

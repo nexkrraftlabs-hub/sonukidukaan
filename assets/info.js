@@ -29,4 +29,4 @@ document.title = `${top_.h} | ${SHOP}`; app.className = 'container';
 app.innerHTML = `<header class="ihead a-${pg.tint} ${top_.img.startsWith('store/') ? 'cream' : ''}"><div><h1>${top_.h}</h1><p>${top_.l}</p></div><img src="assets/img/${top_.img}.webp" alt=""></header><div class="iwrap">${nav}<div class="ibody">${body}</div></div>`;
 const inav = $('.inav'), cur = $('.inav [aria-current]'); if (inav.scrollWidth > inav.clientWidth) inav.scrollLeft = cur.offsetLeft - 20;
 document.addEventListener('submit', e => { if ('form' in e.target.dataset) { e.target.reset(); toast(t('Thank you', 'धन्यवाद')); } });
-document.addEventListener('click', e => { if (e.target.closest('[data-wipe]')) { Object.keys(localStorage).filter(k => k.startsWith('skd2.')).forEach(k => localStorage.removeItem(k)); location.reload(); } });
+document.addEventListener('click', e => { if (e.target.closest('[data-wipe]')) { Object.keys(localStorage).filter(k => k.startsWith('skd2.')).forEach(k => localStorage.removeItem(k)); langCookie('en', 0); location.reload(); } });
