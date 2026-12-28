@@ -1,0 +1,5 @@
+Quick_Commerce_Images/
+.claude/
+.wrangler/
+node_modules/
+.env*
